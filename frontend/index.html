@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPMS Intelligence</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="brand">
+                <i class="ri-pulse-line" aria-hidden="true"></i>
+                <span>TPMS Intelligence</span>
+            </div>
+
+            <span class="version">MVP 1.0</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-intro">
+            <h1>Monitoramento inteligente de pneus</h1>
+            <p>Identificação de anomalias utilizando Machine Learning</p>
+        </section>
+        <section class="card">
+            <div class="card-header">
+                <i class="ri-equalizer-line" aria-hidden="true"></i>
+                <h2>Parâmetros de análise</h2>
+            </div>
+
+            <form id="analysisForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pressure">Pressão (kPa)</label>
+                        <div class="input-wrapper">
+                            <i class="ri-dashboard-3-line" aria-hidden="true"></i>
+
+                            <input type="number" id="pressure" name="pressure" placeholder="Ex.: 250" step="any" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="temperature">Temperatura (°C)</label>
+                        <div class="input-wrapper">
+                            <i class="ri-temp-hot-line" aria-hidden="true"></i>
+                            <input type="number" id="temperature" name="temperature" placeholder="Ex.: 32" step="any" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="speed">Velocidade (Km/h)</label>
+                        <div class="input-wrapper">
+                            <i class="ri-speed-up-line" aria-hidden="true"></i>
+                            <input type="number" id="speed" name="speed" placeholder="Ex.: 80" step="any" min="0" required.
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="duration">Tempo Analisado (min)</label>
+                        <div class="input-wrapper">
+                            <i class="ri-time-line" aria-hidden="true"></i>
+                            <input type="number" id="duration" name="duration" placeholder="Ex.: 60" step="any" min="0.01" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="btnAnalyze" class="btn-primary">
+                    <i class="ri-scan-2-line" aria-hidden="true"></i>
+                    Realizar Análise
+                </button>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <i class="ri-brain-line" aria-hidden="true"></i>
+                <h2>Resultado da classificação</h2>
+            </div>
+            <div id="resultContainer" class="result-content result-idle" aria-live="polite">
+                <i id="resultIcon" class="ri-pulse-line result-icon" aria-hidden="true"></i>
+
+                <h3 id="resultTitle">Aguardando análise...</h3>
+                <p id="resultDescription">Informe os parâmetros para iniciar.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>TPMS intelligence &copy; 2026 - Projeto Acadêmico</p>
+    </footer>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
