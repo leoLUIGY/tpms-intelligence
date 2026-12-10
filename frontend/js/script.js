@@ -65,7 +65,26 @@ function updateResult(state) {
     resultDescription.textContent = result.description;
 }
 
-function handleSubmit(event) {
+async function predict(data) {
+    const response = await fetch(
+        "http://localhost:5000/api/predict",
+        {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        }
+    )
+
+    const result = await response.json();
+
+    if (!response.ok){
+        throw new Error(result.message || "Erro ao realizar a analize")
+    }
+
+    return result;
+}
+
+async function handleSubmit(event) {
     event.preventDefault();
 
     const data = getFormData();
@@ -74,7 +93,24 @@ function handleSubmit(event) {
         return;
     }
 
-    updateResult("ready")
+    const button = document.getElementById("btnAnalyze");
+    try{
+        button.disabled = true;
+        button.textContent = "Analisando..."
+        const result = await predict(data);
+        updateResult("ready");
+        resultDescription.textContent = result.message
+    } catch (error){
+        updateResult("error");
+        resultDescription.textContent = error.message;
+
+    } finally {
+        button.disabled = false;
+        button.innerHTML = `
+            <i class="ri-scan-2-line" aria-hidden="true"></i>
+            Realizar análize
+            `
+    }
 }
 
 analysisForm.addEventListener("submit",  handleSubmit);
