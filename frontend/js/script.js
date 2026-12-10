@@ -74,6 +74,12 @@ async function predict(data) {
             body: JSON.stringify(data)
         }
     )
+//  const responseText = await response.text();
+
+//     console.log("Status:", response.status);
+//     console.log("Resposta:", responseText);
+
+//     const result = JSON.parse(responseText);
 
     const result = await response.json();
 

@@ -3,7 +3,8 @@ from flask_cors import CORS
 from routes.prediction_routes import prediction_bp
 
 def create_app():
-  app = FLASK(__name__)
+  app = Flask(__name__)
+
   CORS(app, resources={
     r"/api/*": {
         "origins": [
