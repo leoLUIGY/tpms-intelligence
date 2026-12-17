@@ -1,0 +1,30 @@
+{
+    "model": "SVM-Padronizado",
+    "features": [
+        "Pressure",
+        "Temperature",
+        "Speed"
+    ],
+    "classes": {
+        "0": "Normal",
+        "1": "Anômalo"
+    },
+    "metrics": {
+        "accuracy": 0.9903746587592959,
+        "precision": 0.9971830985915493,
+        "recall": 0.8759665944942777,
+        "f1": 0.932652725177013
+    },
+    "hyperparameters": {
+        "classifier__C": 10,
+        "classifier__class_weight": null,
+        "classifier__gamma": "scale"
+    },
+    "versions": {
+        "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+        "scikit-learn": "1.6.1",
+        "pandas": "2.2.3",
+        "numpy": "2.4.6",
+        "joblib": "1.6.0"
+    }
+}

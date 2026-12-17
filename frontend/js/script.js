@@ -42,8 +42,8 @@ function getFormData() {
     return {
         pressure: document.getElementById('pressure').valueAsNumber,
         temperature: document.getElementById('temperature').valueAsNumber,
-        speed: document.getElementById('speed').valueAsNumber,
-        duration: document.getElementById('duration').valueAsNumber
+        speed: document.getElementById('speed').valueAsNumber
+        // duration: document.getElementById('duration').valueAsNumber
     }
 }
 
@@ -100,22 +100,39 @@ async function handleSubmit(event) {
     }
 
     const button = document.getElementById("btnAnalyze");
+   
     try{
+
         button.disabled = true;
-        button.textContent = "Analisando..."
+        button.textContent = "Analisando...";
+
         const result = await predict(data);
-        updateResult("ready");
+
+        if (result.prediction === 0) {
+            updateResult("normal");
+        } else if (result.prediction == 1){
+            updateResult("anomaly")
+        } else{
+             throw new Error("Classificação inválida.");
+        }
+
         resultDescription.textContent = result.message
-    } catch (error){
+    } catch (error) {
+
         updateResult("error");
+
         resultDescription.textContent = error.message;
 
+        console.error(error);
+
     } finally {
+
         button.disabled = false;
+
         button.innerHTML = `
             <i class="ri-scan-2-line" aria-hidden="true"></i>
-            Realizar análize
-            `
+            Realizar análise
+        `;
     }
 }
 

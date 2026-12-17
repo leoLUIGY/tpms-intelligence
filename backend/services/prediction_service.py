@@ -1,6 +1,18 @@
 import math
+import joblib
+import pandas as pd
+
+from pathlib import Path
 
 class PredictionService:
+
+    MODEL_PATH = (
+        Path(__file__).resolve().parent.parent
+        / "models"
+        / "tpms_model.joblib"
+    )
+
+    model = joblib.load(MODEL_PATH)
 
     @staticmethod
     def validate(data):
@@ -33,4 +45,29 @@ class PredictionService:
     @staticmethod
     def predict(data):
         PredictionService.validate(data)
-        return {"status": "pending", "prediction": None, "message": "Dados recebidos e validados com sucesso", "data": data}
+
+        input_data = pd.DataFrame([{
+            "Pressure": data["pressure"],
+            "Temperature": data["temperature"],
+            "Speed": data["speed"]
+        }])
+
+        prediction = int(PredictionService.model.predict(input_data)[0])
+
+        classification = {
+            "Normal" if prediction == 0 else "Anômalo"
+        }
+
+
+        message = (
+            "Nenhuma anomalia identificada pelo modelo."
+            if prediction == 0
+            else "Possível anomalia identificada pelo modelo."
+        )
+
+        return {
+            "status": "success",
+            "prediction": prediction,
+            "classification": classification,
+            "message": message
+        }
