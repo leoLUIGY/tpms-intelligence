@@ -1,3 +1,5 @@
+console.log("SCRIPT CARREGADO - VERSÃO NOVA");
+
 const analysisForm = document.getElementById('analysisForm');
 const resultContainer = document.getElementById('resultContainer');
 const resultIcon = document.getElementById('resultIcon');
@@ -48,8 +50,13 @@ function getFormData() {
 }
 
 function validateFormData(data) {
-    const validNumbers = Object.values(data).every(value => Number.isFinite(value));
-    return validNumbers && data.pressure > 0 && data.speed > 0 && data.duration > 0;
+    const validNumbers = Object.values(data).every(
+        value => Number.isFinite(value)
+    );
+
+    return validNumbers
+        && data.pressure >= 0
+        && data.speed >= 0;
 }
 
 function updateResult(state) {
@@ -66,25 +73,31 @@ function updateResult(state) {
 }
 
 async function predict(data) {
+    console.log("Dados enviados:", data);
+
     const response = await fetch(
         "http://localhost:5000/api/predict",
         {
             method: "POST",
-            headers: {"Content-Type": "application/json"},
+            headers: {
+                "Content-Type": "application/json"
+            },
             body: JSON.stringify(data)
         }
-    )
-//  const responseText = await response.text();
+    );
 
-//     console.log("Status:", response.status);
-//     console.log("Resposta:", responseText);
+    console.log("Status HTTP:", response.status);
 
-//     const result = JSON.parse(responseText);
+    const responseText = await response.text();
 
-    const result = await response.json();
+    console.log("Resposta do backend:", responseText);
 
-    if (!response.ok){
-        throw new Error(result.message || "Erro ao realizar a analize")
+    const result = JSON.parse(responseText);
+
+    if (!response.ok) {
+        throw new Error(
+            result.message || "Erro ao realizar a análise"
+        );
     }
 
     return result;

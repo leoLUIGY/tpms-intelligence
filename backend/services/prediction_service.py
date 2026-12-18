@@ -19,8 +19,7 @@ class PredictionService:
         required_fields = [
             "pressure",
             "temperature",
-            "speed",
-            "duration"
+            "speed"
         ]
 
         for field in required_fields:
@@ -38,10 +37,6 @@ class PredictionService:
         if data["speed"] < 0:
             raise ValueError("A velocidade não pode ser negativa")
 
-        if data["duration"] <= 0:
-            raise ValueError("A duração deve ser maior do que 0")
-
-
     @staticmethod
     def predict(data):
         PredictionService.validate(data)
@@ -52,12 +47,13 @@ class PredictionService:
             "Speed": data["speed"]
         }])
 
-        prediction = int(PredictionService.model.predict(input_data)[0])
+        prediction = int(
+            PredictionService.model.predict(input_data)[0]
+        )
 
-        classification = {
+        classification = (
             "Normal" if prediction == 0 else "Anômalo"
-        }
-
+        )
 
         message = (
             "Nenhuma anomalia identificada pelo modelo."
